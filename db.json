@@ -1,0 +1,42 @@
+
+{
+  "doctors": [
+    {
+      "id": "1",
+      "name": "Dr. Ahmed Hassan",
+      "specialty": "Cardiology",
+      "image": "https://placehold.co/300x300?text=Ahmed",
+      "description": "Experienced cardiologist specializing in heart diseases and prevention.",
+      "workingDays": ["Sunday", "Monday", "Wednesday"],
+      "availableSlots": ["09:00 AM", "10:00 AM", "11:00 AM"]
+    },
+    {
+      "id": "2",
+      "name": "Dr. Sara Mohamed",
+      "specialty": "Dermatology",
+      "image": "https://placehold.co/300x300?text=Sara",
+      "description": "Dermatologist specializing in skin care and treatment.",
+      "workingDays": ["Saturday", "Monday", "Tuesday"],
+      "availableSlots": ["10:00 AM", "12:00 PM", "02:00 PM"]
+    },
+    {
+      "id": "3",
+      "name": "Dr. Omar Ali",
+      "specialty": "Pediatrics",
+      "image": "https://placehold.co/300x300?text=Omar",
+      "description": "Pediatrician providing medical care for children.",
+      "workingDays": ["Sunday", "Tuesday", "Thursday"],
+      "availableSlots": ["09:00 AM", "11:00 AM", "01:00 PM"]
+    },
+    {
+      "id": "4",
+      "name": "Dr. Mariam Adel",
+      "specialty": "Neurology",
+      "image": "https://placehold.co/300x300?text=Mariam",
+      "description": "Neurologist specializing in nervous system disorders.",
+      "workingDays": ["Saturday", "Monday", "Wednesday"],
+      "availableSlots": ["10:00 AM", "11:00 AM", "01:00 PM"]
+    }
+  ],
+  "appointments": []
+}
