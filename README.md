@@ -164,7 +164,7 @@ The application has been manually tested for:
 ![Booking Page](./screenshots\bookingPage.png)
 
 ### My Appointments
-![Appointments Page](./screenshots\AppointmentsPage.png)
+![Appointments Page](screenshots\AppointmentsPage.png)
 
 ### Profile
 ![Profile Page](./screenshots\Profile.png)
