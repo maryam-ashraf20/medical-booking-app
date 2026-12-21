@@ -82,7 +82,7 @@
       "id": "SBgaKvW8c80"
     },
     {
-      "patientName": "maryam",
+      "patientName": "soha",
       "email": "maryam@gmail.com",
       "phone": "0124567887",
       "doctorId": "2",
@@ -91,6 +91,17 @@
       "note": "",
       "status": "Pending",
       "id": "1Ptgh2QUfGU"
+    },
+    {
+      "patientName": "maryam hany",
+      "email": "maryamattia19@gmail.com",
+      "phone": "010 25787337",
+      "doctorId": "3",
+      "date": "2027-01-12",
+      "time": "11:00 AM",
+      "note": "",
+      "status": "Pending",
+      "id": "ctZbeQ3EhW4"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"

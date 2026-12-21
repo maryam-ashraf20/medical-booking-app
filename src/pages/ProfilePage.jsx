@@ -3,6 +3,12 @@ import { useEffect, useRef, useState } from "react";
 
 import useAppointmentsStore from "../stores/appointmentsStore";
 
+const DEFAULT_PROFILE = {
+  name: "Mariam Ashraf",
+  email: "mariam@example.com",
+  phone: "01012345678",
+};
+
 function ProfilePage() {
   // Global State from Zustand
   const appointments = useAppointmentsStore(
@@ -22,18 +28,26 @@ function ProfilePage() {
   const emailRef = useRef(null);
   const phoneRef = useRef(null);
 
-  // Local State
-  const [profile, setProfile] = useState({
-    name: "Mariam Ashraf",
-    email: "mariam@example.com",
-    phone: "01012345678",
+  // Load saved profile from localStorage
+  const [profile, setProfile] = useState(() => {
+    try {
+      const savedProfile = localStorage.getItem("userProfile");
+
+      return savedProfile
+        ? { ...DEFAULT_PROFILE, ...JSON.parse(savedProfile) }
+        : DEFAULT_PROFILE;
+    } catch {
+      return DEFAULT_PROFILE;
+    }
   });
 
+  // Local State
   const [success, setSuccess] = useState("");
+  const [error, setError] = useState("");
 
   // Fetch appointments when the page loads
   useEffect(() => {
-    fetchAppointments();
+    fetchAppointments().catch(() => {});
   }, [fetchAppointments]);
 
   // Update profile
@@ -41,13 +55,34 @@ function ProfilePage() {
     event.preventDefault();
 
     const updatedProfile = {
-      name: nameRef.current.value,
-      email: emailRef.current.value,
-      phone: phoneRef.current.value,
+      name: nameRef.current.value.trim(),
+      email: emailRef.current.value.trim(),
+      phone: phoneRef.current.value.trim(),
     };
 
-    setProfile(updatedProfile);
-    setSuccess("Profile updated successfully!");
+    if (
+      !updatedProfile.name ||
+      !updatedProfile.email ||
+      !updatedProfile.phone
+    ) {
+      setError("Please fill in all fields.");
+      setSuccess("");
+      return;
+    }
+
+    try {
+      localStorage.setItem(
+        "userProfile",
+        JSON.stringify(updatedProfile)
+      );
+
+      setProfile(updatedProfile);
+      setSuccess("Profile updated successfully!");
+      setError("");
+    } catch {
+      setError("Failed to save profile. Please try again.");
+      setSuccess("");
+    }
   };
 
   return (
@@ -68,34 +103,44 @@ function ProfilePage() {
           <p className="success-message">{success}</p>
         )}
 
+        {error && (
+          <p className="error-message">{error}</p>
+        )}
+
         <form onSubmit={handleSubmit}>
           <div className="form-group">
-            <label>Full Name</label>
+            <label htmlFor="profile-name">Full Name</label>
 
             <input
+              id="profile-name"
               type="text"
               defaultValue={profile.name}
               ref={nameRef}
+              required
             />
           </div>
 
           <div className="form-group">
-            <label>Email Address</label>
+            <label htmlFor="profile-email">Email Address</label>
 
             <input
+              id="profile-email"
               type="email"
               defaultValue={profile.email}
               ref={emailRef}
+              required
             />
           </div>
 
           <div className="form-group">
-            <label>Phone Number</label>
+            <label htmlFor="profile-phone">Phone Number</label>
 
             <input
+              id="profile-phone"
               type="tel"
               defaultValue={profile.phone}
               ref={phoneRef}
+              required
             />
           </div>
 
@@ -126,6 +171,7 @@ function ProfilePage() {
                   ).length
                 }
               </h3>
+
               <p>Pending Appointments</p>
             </div>
           </div>

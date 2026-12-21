@@ -25,25 +25,33 @@ const useAppointmentsStore = create((set) => ({
         appointments: data,
         loading: false,
       });
-    } catch {
+    } catch (error) {
       set({
         error: "Failed to load appointments.",
         loading: false,
       });
+
+      throw error;
     }
   },
 
   // Add appointment
   addAppointment: async (appointmentData) => {
     try {
-      const newAppointment = await createAppointment(appointmentData);
+      set({ error: null });
+
+      const newAppointment =
+        await createAppointment(appointmentData);
 
       set((state) => ({
-        appointments: [...state.appointments, newAppointment],
+        appointments: [
+          ...state.appointments,
+          newAppointment,
+        ],
       }));
 
       return newAppointment;
-    } catch {
+    } catch (error) {
       set({ error: "Failed to create appointment." });
       throw error;
     }
@@ -52,21 +60,22 @@ const useAppointmentsStore = create((set) => ({
   // Update appointment
   editAppointment: async (id, appointmentData) => {
     try {
-      const updatedAppointment = await updateAppointment(
-        id,
-        appointmentData
-      );
+      set({ error: null });
+
+      const updatedAppointment =
+        await updateAppointment(id, appointmentData);
 
       set((state) => ({
-        appointments: state.appointments.map((appointment) =>
-          String(appointment.id) === String(id)
-            ? updatedAppointment
-            : appointment
+        appointments: state.appointments.map(
+          (appointment) =>
+            String(appointment.id) === String(id)
+              ? updatedAppointment
+              : appointment
         ),
       }));
 
       return updatedAppointment;
-    } catch  {
+    } catch (error) {
       set({ error: "Failed to update appointment." });
       throw error;
     }
@@ -75,14 +84,17 @@ const useAppointmentsStore = create((set) => ({
   // Delete appointment
   removeAppointment: async (id) => {
     try {
+      set({ error: null });
+
       await deleteAppointment(id);
 
       set((state) => ({
         appointments: state.appointments.filter(
-          (appointment) => String(appointment.id) !== String(id)
+          (appointment) =>
+            String(appointment.id) !== String(id)
         ),
       }));
-    } catch {
+    } catch (error) {
       set({ error: "Failed to delete appointment." });
       throw error;
     }

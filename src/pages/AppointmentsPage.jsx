@@ -6,7 +6,6 @@ import useAppointmentsStore from "../stores/appointmentsStore";
 import { getDoctors } from "../services/doctorsService";
 
 function AppointmentsPage() {
-  // Get data and functions from Zustand
   const appointments = useAppointmentsStore(
     (state) => state.appointments
   );
@@ -27,18 +26,20 @@ function AppointmentsPage() {
     (state) => state.removeAppointment
   );
 
-  // Doctors remain local state
   const [doctors, setDoctors] = useState([]);
+  const [doctorsError, setDoctorsError] = useState("");
+  const [deleteError, setDeleteError] = useState("");
+  const [deleteSuccess, setDeleteSuccess] = useState("");
 
   useEffect(() => {
-    fetchAppointments();
+    fetchAppointments().catch(() => {});
 
     const fetchDoctors = async () => {
       try {
         const data = await getDoctors();
         setDoctors(data);
-      } catch (err) {
-        console.error("Failed to load doctors:", err);
+      } catch {
+        setDoctorsError("Failed to load doctor information.");
       }
     };
 
@@ -61,28 +62,73 @@ function AppointmentsPage() {
     if (!confirmed) return;
 
     try {
+      setDeleteError("");
+      setDeleteSuccess("");
+
       await removeAppointment(appointmentId);
-    } catch (err) {
-      console.error(err);
+
+      setDeleteSuccess("Appointment deleted successfully!");
+    } catch {
+      setDeleteError(
+        "Failed to delete appointment. Please try again."
+      );
     }
   };
 
   if (loading) {
-    return <p>Loading appointments...</p>;
+    return (
+      <main className="appointments-page">
+        <h1>My Appointments</h1>
+        <p>Loading appointments...</p>
+      </main>
+    );
   }
 
   if (error && appointments.length === 0) {
-    return <p>{error}</p>;
+    return (
+      <main className="appointments-page">
+        <h1>My Appointments</h1>
+
+        <p className="error-message">{error}</p>
+
+        <button
+          type="button"
+          onClick={() => fetchAppointments().catch(() => {})}
+        >
+          Try Again
+        </button>
+      </main>
+    );
   }
 
   return (
     <main className="appointments-page">
       <h1>My Appointments</h1>
 
-      {error && <p className="error-message">{error}</p>}
+      {deleteSuccess && (
+        <p className="success-message">{deleteSuccess}</p>
+      )}
+
+      {error && (
+        <p className="error-message">{error}</p>
+      )}
+
+      {deleteError && (
+        <p className="error-message">{deleteError}</p>
+      )}
+
+      {doctorsError && (
+        <p className="error-message">{doctorsError}</p>
+      )}
 
       {appointments.length === 0 ? (
-        <p>You don't have any appointments yet.</p>
+        <div className="empty-state">
+          <p>You don't have any appointments yet.</p>
+
+          <Link to="/">
+            Find a Doctor
+          </Link>
+        </div>
       ) : (
         <div className="appointments-list">
           {appointments.map((appointment) => (
@@ -90,10 +136,13 @@ function AppointmentsPage() {
               className="appointment-card"
               key={appointment.id}
             >
-              <h2>{getDoctorName(appointment.doctorId)}</h2>
+              <h2>
+                {getDoctorName(appointment.doctorId)}
+              </h2>
 
               <p>
-                <strong>Patient:</strong> {appointment.patientName}
+                <strong>Patient:</strong>{" "}
+                {appointment.patientName}
               </p>
 
               <p>
@@ -122,7 +171,9 @@ function AppointmentsPage() {
                 </p>
               )}
 
-              <Link to={`/appointments/${appointment.id}/edit`}>
+              <Link
+                to={`/appointments/${appointment.id}/edit`}
+              >
                 Edit Appointment
               </Link>
 
