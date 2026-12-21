@@ -1,5 +1,6 @@
 
 import { useEffect, useState } from "react";
+
 import { getDoctors } from "../services/doctorsService";
 import DoctorCard from "../components/DoctorCard";
 
@@ -10,16 +11,22 @@ function DoctorsPage() {
 
   // Search state
   const [searchTerm, setSearchTerm] = useState("");
+  const [debouncedSearch, setDebouncedSearch] = useState("");
 
   // Filter state
   const [selectedSpecialty, setSelectedSpecialty] = useState("All");
 
+  // Sorting state
+  const [sortOrder, setSortOrder] = useState("default");
+
+  // Fetch doctors
   useEffect(() => {
     const fetchDoctors = async () => {
       try {
+        setError("");
         const data = await getDoctors();
         setDoctors(data);
-      } catch  {
+      } catch {
         setError("Failed to load doctors");
       } finally {
         setLoading(false);
@@ -29,6 +36,15 @@ function DoctorsPage() {
     fetchDoctors();
   }, []);
 
+  // Debounce search
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setDebouncedSearch(searchTerm.trim().toLowerCase());
+    }, 400);
+
+    return () => clearTimeout(timer);
+  }, [searchTerm]);
+
   // Get unique specialties
   const specialties = [
     "All",
@@ -37,15 +53,28 @@ function DoctorsPage() {
 
   // Search and Filter
   const filteredDoctors = doctors.filter((doctor) => {
-    const matchesSearch = doctor.name
-      .toLowerCase()
-      .includes(searchTerm.toLowerCase());
+    const matchesSearch =
+      doctor.name.toLowerCase().includes(debouncedSearch) ||
+      doctor.specialty.toLowerCase().includes(debouncedSearch);
 
     const matchesSpecialty =
       selectedSpecialty === "All" ||
       doctor.specialty === selectedSpecialty;
 
     return matchesSearch && matchesSpecialty;
+  });
+
+  // Sorting
+  const sortedDoctors = [...filteredDoctors].sort((a, b) => {
+    if (sortOrder === "asc") {
+      return a.name.localeCompare(b.name);
+    }
+
+    if (sortOrder === "desc") {
+      return b.name.localeCompare(a.name);
+    }
+
+    return 0;
   });
 
   if (loading) return <p>Loading doctors...</p>;
@@ -59,7 +88,7 @@ function DoctorsPage() {
       {/* Search Input */}
       <input
         type="text"
-        placeholder="Search by doctor name..."
+        placeholder="Search by name or specialty..."
         value={searchTerm}
         onChange={(e) => setSearchTerm(e.target.value)}
         className="search-input"
@@ -78,10 +107,26 @@ function DoctorsPage() {
         ))}
       </select>
 
+      {/* Sorting */}
+      <select
+        value={sortOrder}
+        onChange={(e) => setSortOrder(e.target.value)}
+        className="sort-filter"
+      >
+        <option value="default">Default Order</option>
+        <option value="asc">Name: A to Z</option>
+        <option value="desc">Name: Z to A</option>
+      </select>
+
+      {/* Doctors Count */}
+      <p className="doctors-count">
+        Showing {sortedDoctors.length} of {doctors.length} doctors
+      </p>
+
       {/* Doctors List */}
       <div className="doctors-grid">
-        {filteredDoctors.length > 0 ? (
-          filteredDoctors.map((doctor) => (
+        {sortedDoctors.length > 0 ? (
+          sortedDoctors.map((doctor) => (
             <DoctorCard key={doctor.id} doctor={doctor} />
           ))
         ) : (
