@@ -175,9 +175,6 @@ The application has been manually tested for:
 ### Dark Mode
 ![Dark Mode](./screenshots/DarkMode.png)
 
+## Live Demo
 
-## Author
-
-**Mariam Ashraf**
-
-Computer Science & Artificial Intelligence Student
+[View MediCare Live Website](https://medical-booking-app-blue.vercel.app/)
