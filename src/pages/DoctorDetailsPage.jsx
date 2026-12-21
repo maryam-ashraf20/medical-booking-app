@@ -18,7 +18,7 @@ function DoctorDetailsPage() {
 
         const data = await getDoctorById(id);
         setDoctor(data);
-      } catch (err) {
+      } catch  {
         setError("Doctor not found or something went wrong.");
       } finally {
         setLoading(false);

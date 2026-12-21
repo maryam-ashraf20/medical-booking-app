@@ -1,4 +1,26 @@
 
+/* ================================
+   1. Global Styles
+================================ */
+
+:root {
+  font-family: "Inter", "Segoe UI", Arial, sans-serif;
+  color: #1e293b;
+  background: #f4f8fc;
+
+  --primary: #167d8d;
+  --primary-dark: #116572;
+  --primary-light: #e7f5f6;
+  --navy: #17324d;
+  --text: #334155;
+  --muted: #64748b;
+  --border: #e2e8f0;
+  --white: #ffffff;
+  --danger: #dc2626;
+  --success: #15803d;
+  --shadow: 0 8px 25px rgba(23, 50, 77, 0.07);
+}
+
 * {
   box-sizing: border-box;
   margin: 0;
@@ -6,150 +28,692 @@
 }
 
 body {
-  font-family: Arial, sans-serif;
-  background: #f5f7fb;
-  color: #222;
+  font-family: "Inter", "Segoe UI", Arial, sans-serif;
+  background: #f4f8fc;
+  color: var(--text);
+  line-height: 1.6;
+  min-height: 100vh;
 }
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+a {
+  transition: 0.2s ease;
+}
+
+button {
+  transition: 0.2s ease;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+/* ================================
+   2. Navbar
+================================ */
 
 .navbar {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 20px 8%;
-  background: white;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  padding: 18px 8%;
+  background: var(--white);
+  box-shadow: 0 3px 15px rgba(23, 50, 77, 0.06);
+  position: sticky;
+  top: 0;
+  z-index: 100;
 }
 
 .logo {
-  font-size: 24px;
-  font-weight: bold;
-  color: #2563eb;
+  font-size: 25px;
+  font-weight: 800;
+  color: var(--primary);
   text-decoration: none;
+  letter-spacing: -0.7px;
 }
 
 .nav-links {
   display: flex;
-  gap: 25px;
+  align-items: center;
+  gap: 30px;
 }
 
 .nav-links a {
   text-decoration: none;
-  color: #333;
+  color: #475569;
+  font-size: 15px;
+  font-weight: 600;
+  position: relative;
 }
 
+.nav-links a:hover {
+  color: var(--primary);
+}
+
+/* ================================
+   3. Doctors Page
+================================ */
+
 .doctors-page {
-  padding: 40px 8%;
+  max-width: 1400px;
+  margin: auto;
+  padding: 55px 8%;
 }
 
 .doctors-page h1 {
-  margin-bottom: 30px;
+  color: var(--navy);
+  font-size: 34px;
+  font-weight: 800;
+  margin-bottom: 12px;
+}
+
+.doctors-page > p {
+  color: var(--muted);
+  margin-bottom: 28px;
 }
 
 .doctors-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-  gap: 25px;
+  gap: 28px;
 }
 
 .doctor-card {
-  background: white;
-  border-radius: 12px;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 16px;
   overflow: hidden;
-  padding-bottom: 20px;
-  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+  box-shadow: var(--shadow);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.doctor-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 14px 30px rgba(23, 50, 77, 0.12);
 }
 
 .doctor-card img {
   width: 100%;
-  height: 200px;
+  height: 220px;
   object-fit: cover;
+  background: #eaf1f7;
 }
 
 .doctor-info {
-  padding: 20px;
+  padding: 22px;
 }
 
 .doctor-info h3 {
-  margin-bottom: 10px;
+  color: var(--navy);
+  font-size: 20px;
+  margin-bottom: 8px;
 }
 
 .doctor-info p {
+  color: var(--muted);
+  font-size: 14px;
   margin-bottom: 12px;
-  color: #666;
 }
 
 .doctor-info a {
   display: inline-block;
   margin-top: 10px;
-  padding: 10px 16px;
-  background: #2563eb;
+  padding: 10px 18px;
+  background: var(--primary);
   color: white;
-  border-radius: 6px;
+  border-radius: 8px;
   text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
 }
 
+.doctor-info a:hover {
+  background: var(--primary-dark);
+}
+
+/* ================================
+   4. Search and Filter
+================================ */
+
+.search-input,
+.specialty-filter {
+  padding: 13px 16px;
+  margin: 0 12px 25px 0;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  font-size: 15px;
+  color: var(--text);
+  background: var(--white);
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.search-input {
+  width: 300px;
+  max-width: 100%;
+}
+
+.specialty-filter {
+  min-width: 190px;
+}
+
+.search-input:focus,
+.specialty-filter:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(22, 125, 141, 0.12);
+}
+
+/* ================================
+   5. Doctor Details
+================================ */
+
 .doctor-details {
-  padding: 40px 8%;
+  max-width: 1200px;
+  margin: auto;
+  padding: 55px 8%;
 }
 
 .doctor-details > a {
   display: inline-block;
   margin-bottom: 25px;
-  color: #2563eb;
+  color: var(--primary);
+  font-weight: 600;
   text-decoration: none;
+}
+
+.doctor-details > a:hover {
+  color: var(--primary-dark);
 }
 
 .doctor-details-card {
   display: grid;
-  grid-template-columns: 300px 1fr;
-  gap: 35px;
-  background: white;
-  padding: 30px;
-  border-radius: 12px;
+  grid-template-columns: 320px 1fr;
+  gap: 40px;
+  align-items: center;
+  background: var(--white);
+  padding: 35px;
+  border-radius: 18px;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
 }
 
 .doctor-details-card img {
   width: 100%;
-  border-radius: 10px;
+  height: 330px;
+  object-fit: cover;
+  border-radius: 14px;
+  background: #eaf1f7;
 }
 
-.doctor-details-card h1,
-.doctor-details-card h3,
+.doctor-details-card h1 {
+  color: var(--navy);
+  font-size: 30px;
+  margin-bottom: 10px;
+}
+
+.doctor-details-card h3 {
+  color: var(--primary);
+  margin: 20px 0 10px;
+}
+
 .doctor-details-card p {
+  color: var(--muted);
   margin-bottom: 15px;
 }
 
 .doctor-details-card ul {
-  margin: 0 0 20px 25px;
+  margin: 0 0 20px 22px;
+  color: var(--text);
 }
 
-@media (max-width: 650px) {
-  .doctor-details-card {
-    grid-template-columns: 1fr;
-  }
+.doctor-details-card li {
+  margin-bottom: 8px;
 }
 
-.search-input,
-.specialty-filter {
-  padding: 12px 15px;
-  margin: 0 12px 25px 0;
-  border: 1px solid #ddd;
-  border-radius: 8px;
+/* ================================
+   6. Booking Page
+================================ */
+
+.booking-page {
+  max-width: 720px;
+  margin: 50px auto;
+  padding: 38px;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  box-shadow: var(--shadow);
+}
+
+.booking-page h1 {
+  color: var(--navy);
+  font-size: 30px;
+  margin-bottom: 10px;
+}
+
+.booking-page > p {
+  color: var(--muted);
+}
+
+.booking-page form {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  margin-top: 30px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.form-group label {
+  color: var(--navy);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  padding: 13px 15px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: #fbfdff;
+  color: var(--text);
   font-size: 15px;
+  outline: none;
+  transition: 0.2s ease;
 }
 
-.search-input {
-  width: 280px;
-  max-width: 100%;
-}
-
-.specialty-filter {
-  min-width: 180px;
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(22, 125, 141, 0.1);
   background: white;
 }
 
-.search-input:focus,
-.specialty-filter:focus {
-  outline: 2px solid #2563eb;
-  border-color: #2563eb;
+.form-group textarea {
+  min-height: 110px;
+  resize: vertical;
+}
+
+.booking-page button {
+  padding: 14px 20px;
+  border: none;
+  border-radius: 9px;
+  background: var(--primary);
+  color: white;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.booking-page button:hover {
+  background: var(--primary-dark);
+  transform: translateY(-1px);
+}
+
+.booking-page button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* ================================
+   7. Messages
+================================ */
+
+.error-message {
+  color: var(--danger);
+  font-size: 14px;
+  margin-top: 5px;
+}
+
+.success-message {
+  color: var(--success);
+  padding: 14px 16px;
+  background: #dcfce7;
+  border: 1px solid #bbf7d0;
+  border-radius: 9px;
+  margin: 15px 0;
+}
+
+/* ================================
+   8. Appointments Page
+================================ */
+
+.appointments-page {
+  max-width: 1200px;
+  margin: auto;
+  padding: 50px 8%;
+}
+
+.appointments-page h1 {
+  color: var(--navy);
+  font-size: 32px;
+  margin-bottom: 10px;
+}
+
+.appointments-page > p {
+  color: var(--muted);
+}
+
+.appointments-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 24px;
+  margin-top: 30px;
+}
+
+.appointment-card {
+  padding: 25px;
+  border: 1px solid var(--border);
+  border-radius: 15px;
+  background: var(--white);
+  box-shadow: var(--shadow);
+  transition: transform 0.2s ease;
+}
+
+.appointment-card:hover {
+  transform: translateY(-4px);
+}
+
+.appointment-card h2 {
+  margin-bottom: 18px;
+  color: var(--primary);
+  font-size: 21px;
+}
+
+.appointment-card p {
+  margin: 11px 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.appointment-card a {
+  display: inline-block;
+  margin-top: 15px;
+  margin-right: 8px;
+  padding: 10px 16px;
+  background: var(--primary);
+  color: white;
+  text-decoration: none;
+  border-radius: 7px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.appointment-card a:hover {
+  background: var(--primary-dark);
+}
+
+.appointment-card button {
+  margin-top: 15px;
+  padding: 10px 16px;
+  border: none;
+  border-radius: 7px;
+  background: #fee2e2;
+  color: #b91c1c;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.appointment-card button:hover {
+  background: #fecaca;
+}
+
+/* ================================
+   9. Profile Page
+================================ */
+
+.profile-page {
+  max-width: 950px;
+  margin: 45px auto;
+  padding: 25px;
+}
+
+.profile-header {
+  text-align: center;
+  margin-bottom: 35px;
+}
+
+.profile-header h1 {
+  color: var(--navy);
+  font-size: 30px;
+}
+
+.profile-header p {
+  color: var(--muted);
+  margin-top: 5px;
+}
+
+.profile-avatar {
+  width: 100px;
+  height: 100px;
+  margin: 0 auto 18px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--primary), #55b7bb);
+  color: white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 38px;
+  font-weight: bold;
+  box-shadow: 0 5px 15px rgba(22, 125, 141, 0.2);
+}
+
+.profile-card,
+.profile-stats {
+  background: var(--white);
+  padding: 30px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  margin-bottom: 25px;
+  box-shadow: var(--shadow);
+}
+
+.profile-card h2,
+.profile-stats h2 {
+  color: var(--navy);
+  margin-bottom: 22px;
+  font-size: 21px;
+}
+
+.profile-card form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.profile-card button {
+  padding: 13px;
+  border: none;
+  border-radius: 9px;
+  background: var(--primary);
+  color: white;
+  cursor: pointer;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.profile-card button:hover {
+  background: var(--primary-dark);
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 20px;
+}
+
+.stat-card {
+  padding: 25px 15px;
+  background: var(--primary-light);
+  border: 1px solid #d1ebed;
+  border-radius: 12px;
+  text-align: center;
+}
+
+.stat-card h3 {
+  color: var(--primary);
+  font-size: 32px;
+  font-weight: 800;
+}
+
+.stat-card p {
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+/* ================================
+   10. Not Found Page
+================================ */
+
+.not-found-page {
+  min-height: 80vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 30px 20px;
+  text-align: center;
+}
+
+.not-found-content h1 {
+  font-size: clamp(75px, 12vw, 120px);
+  color: var(--primary);
+  line-height: 1.2;
+  font-weight: 800;
+}
+
+.not-found-content h2 {
+  font-size: 28px;
+  color: var(--navy);
+  margin: 15px 0;
+}
+
+.not-found-content p {
+  color: var(--muted);
+  margin-bottom: 25px;
+}
+
+.home-button {
+  display: inline-block;
+  padding: 13px 25px;
+  background: var(--primary);
+  color: white;
+  text-decoration: none;
+  border-radius: 9px;
+  font-weight: 600;
+  transition: 0.2s ease;
+}
+
+.home-button:hover {
+  background: var(--primary-dark);
+  transform: translateY(-2px);
+}
+
+/* ================================
+   11. Responsive Design
+================================ */
+
+@media (max-width: 768px) {
+  .navbar {
+    padding: 16px 5%;
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .nav-links {
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 18px;
+  }
+
+  .doctors-page,
+  .doctor-details,
+  .appointments-page {
+    padding: 35px 5%;
+  }
+
+  .doctors-page h1 {
+    font-size: 28px;
+  }
+
+  .doctor-details-card {
+    grid-template-columns: 1fr;
+    padding: 22px;
+    gap: 25px;
+  }
+
+  .doctor-details-card img {
+    height: 280px;
+  }
+
+  .booking-page {
+    margin: 30px 5%;
+    padding: 25px;
+  }
+
+  .profile-page {
+    margin: 25px auto;
+    padding: 15px;
+  }
+}
+
+@media (max-width: 480px) {
+  .logo {
+    font-size: 22px;
+  }
+
+  .nav-links {
+    gap: 13px;
+  }
+
+  .nav-links a {
+    font-size: 13px;
+  }
+
+  .doctors-grid,
+  .appointments-list {
+    grid-template-columns: 1fr;
+  }
+
+  .search-input,
+  .specialty-filter {
+    width: 100%;
+    margin-right: 0;
+  }
+
+  .booking-page {
+    padding: 20px;
+  }
+
+  .booking-page h1 {
+    font-size: 25px;
+  }
+
+  .profile-card,
+  .profile-stats {
+    padding: 20px;
+  }
+
+  .stat-card {
+    padding: 20px 12px;
+  }
 }

@@ -1,21 +1,14 @@
+import { createBrowserRouter } from "react-router-dom";
 
-import {
-  createBrowserRouter,
-  Outlet,
-} from "react-router-dom";
-
+import AppointmentsPage from "../pages/AppointmentsPage";
 import DoctorsPage from "../pages/DoctorsPage";
 import DoctorDetailsPage from "../pages/DoctorDetailsPage";
-import Navbar from "../components/Navbar";
+import BookAppointmentPage from "../pages/BookAppointmentPage";
+import EditAppointmentPage from "../pages/EditAppointmentPage";
+import ProfilePage from "../pages/ProfilePage";
+import NotFoundPage from "../pages/NotFoundPage";
 
-function MainLayout() {
-  return (
-    <>
-      <Navbar />
-      <Outlet />
-    </>
-  );
-}
+import MainLayout from "../components/MainLayout";
 
 const router = createBrowserRouter([
   {
@@ -29,6 +22,26 @@ const router = createBrowserRouter([
       {
         path: "doctors/:id",
         element: <DoctorDetailsPage />,
+      },
+      {
+        path: "book-appointment",
+        element: <BookAppointmentPage />,
+      },
+      {
+        path: "appointments",
+        element: <AppointmentsPage />,
+      },
+      {
+        path: "appointments/:id/edit",
+        element: <EditAppointmentPage />,
+      },
+      {
+        path: "profile",
+        element: <ProfilePage />,
+      },
+      {
+        path: "*",
+        element: <NotFoundPage />,
       },
     ],
   },

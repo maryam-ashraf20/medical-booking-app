@@ -16,6 +16,10 @@ function DoctorCard({ doctor }) {
         <Link to={`/doctors/${doctor.id}`}>
           View Details
         </Link>
+
+        <Link to={`/book-appointment?doctorId=${doctor.id}`}>
+          Book Appointment
+        </Link>
       </div>
     </div>
   );

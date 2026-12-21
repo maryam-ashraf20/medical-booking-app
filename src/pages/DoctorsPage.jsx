@@ -19,7 +19,7 @@ function DoctorsPage() {
       try {
         const data = await getDoctors();
         setDoctors(data);
-      } catch (err) {
+      } catch  {
         setError("Failed to load doctors");
       } finally {
         setLoading(false);
