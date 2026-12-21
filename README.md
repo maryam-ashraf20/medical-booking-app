@@ -71,7 +71,7 @@ medical-booking-app/
 ### 1. Clone the Repository
 
 ```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
+git clone https://github.com/maryam-ashraf20/medical-booking-app.git
 ```
 
 ### 2. Navigate to the Project Folder
@@ -157,5 +157,3 @@ The application has been manually tested for:
 **Mariam Ashraf**
 
 Computer Science & Artificial Intelligence Student
-
-
