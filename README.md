@@ -152,6 +152,28 @@ The application has been manually tested for:
 - Admin dashboard.
 - Deployment with a hosted backend API.
 
+## Screenshots
+
+### Doctors Page
+![Doctors Page](./screenshots\DoctorsPage.png)
+
+### Doctor Details
+![Doctor Details](./screenshots\DoctorDetail.png)
+
+### Book Appointment
+![Booking Page](./screenshots\bookingPage.png)
+
+### My Appointments
+![Appointments Page](./screenshots\AppointmentsPage.png)
+
+### Profile
+![Profile Page](./screenshots\Profile.png)
+
+
+### Dark Mode
+![Dark Mode](./screenshots\DarkMode.png)
+
+
 ## Author
 
 **Mariam Ashraf**
