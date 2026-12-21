@@ -2,7 +2,7 @@
   "doctors": [
     {
       "id": "1",
-      "name": "Dr. Ahmed Hassan",
+      "name": "Dr. Hany Hassan",
       "specialty": "Cardiology",
       "image": "https://placehold.co/300x300?text=Ahmed",
       "description": "Experienced cardiologist specializing in heart diseases and prevention.",
@@ -19,7 +19,7 @@
     },
     {
       "id": "2",
-      "name": "Dr. Sara Mohamed",
+      "name": "Dr. Sara Ahmed",
       "specialty": "Dermatology",
       "image": "https://placehold.co/300x300?text=Sara",
       "description": "Dermatologist specializing in skin care and treatment.",
