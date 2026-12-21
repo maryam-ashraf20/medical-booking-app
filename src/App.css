@@ -717,3 +717,247 @@ img {
     padding: 20px 12px;
   }
 }
+
+
+.favorite-button {
+  border: none;
+  background: transparent;
+  color: #777;
+  font-size: 28px;
+  cursor: pointer;
+  padding: 5px 10px;
+  transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.favorite-button:hover {
+  transform: scale(1.15);
+}
+
+.favorite-button.active {
+  color: #e63946;
+}
+
+
+
+/* ================================
+   12. Favorites Page
+================================ */
+
+.favorites-page {
+  max-width: 1400px;
+  margin: auto;
+  padding: 55px 8%;
+}
+
+/* Header */
+
+.favorites-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 25px;
+  margin-bottom: 40px;
+  padding: 32px;
+  background: var(--primary-light);
+  border: 1px solid #d1ebed;
+  border-radius: 16px;
+}
+
+.favorites-subtitle {
+  display: inline-block;
+  margin-bottom: 10px;
+  color: var(--primary);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.favorites-header h1 {
+  margin-bottom: 10px;
+  color: var(--navy);
+  font-size: 32px;
+  font-weight: 800;
+}
+
+.favorites-header > div:first-child p {
+  color: var(--muted);
+  line-height: 1.7;
+}
+
+/* Favorites Counter */
+
+.favorites-count {
+  min-width: 140px;
+  padding: 20px;
+  text-align: center;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+}
+
+.favorites-count span {
+  display: block;
+  color: var(--primary);
+  font-size: 34px;
+  font-weight: 800;
+}
+
+.favorites-count p {
+  margin-top: 5px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+/* Section Heading */
+
+.favorites-section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25px;
+}
+
+.favorites-section-heading h2 {
+  color: var(--navy);
+  font-size: 22px;
+}
+
+.favorites-section-heading span {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+/* Favorites Grid */
+
+.favorites-page .doctors-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, 280px);
+  justify-content: start;
+  align-items: stretch;
+  gap: 25px;
+}
+
+.favorites-page .doctor-card {
+  width: 280px;
+  max-width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.favorites-page .doctor-card img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+}
+
+.favorites-page .doctor-info {
+  flex: 1;
+}
+
+/* Empty State */
+
+.favorites-empty {
+  max-width: 550px;
+  margin: 50px auto;
+  padding: 45px 25px;
+  text-align: center;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+}
+
+.favorites-empty-icon {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 75px;
+  height: 75px;
+  margin: 0 auto 20px;
+  color: #e63946;
+  background: #fff0f1;
+  border-radius: 50%;
+  font-size: 48px;
+}
+
+.favorites-empty h2 {
+  margin-bottom: 12px;
+  color: var(--navy);
+  font-size: 23px;
+}
+
+.favorites-empty p {
+  margin-bottom: 25px;
+  color: var(--muted);
+  line-height: 1.7;
+}
+
+.favorites-browse-btn {
+  display: inline-block;
+  padding: 12px 25px;
+  color: var(--white);
+  background: var(--primary);
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: 700;
+}
+
+.favorites-browse-btn:hover {
+  background: var(--primary-dark);
+  transform: translateY(-2px);
+}
+
+/* Loading and Error */
+
+.favorites-loading,
+.favorites-error {
+  padding: 50px 20px;
+  text-align: center;
+}
+
+/* Responsive */
+
+@media (max-width: 768px) {
+  .favorites-page {
+    padding: 35px 5%;
+  }
+
+  .favorites-header {
+    padding: 25px;
+  }
+}
+
+@media (max-width: 650px) {
+  .favorites-page .doctors-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .favorites-page .doctor-card {
+    width: 100%;
+  }
+
+  .favorites-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .favorites-count {
+    width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .favorites-header h1 {
+    font-size: 26px;
+  }
+
+  .favorites-section-heading h2 {
+    font-size: 18px;
+  }
+
+  .favorites-empty {
+    padding: 35px 20px;
+  }
+}

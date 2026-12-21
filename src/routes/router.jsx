@@ -1,3 +1,4 @@
+
 import { createBrowserRouter } from "react-router-dom";
 
 import AppointmentsPage from "../pages/AppointmentsPage";
@@ -6,6 +7,7 @@ import DoctorDetailsPage from "../pages/DoctorDetailsPage";
 import BookAppointmentPage from "../pages/BookAppointmentPage";
 import EditAppointmentPage from "../pages/EditAppointmentPage";
 import ProfilePage from "../pages/ProfilePage";
+import FavoritesPage from "../pages/FavoritesPage";
 import NotFoundPage from "../pages/NotFoundPage";
 
 import MainLayout from "../components/MainLayout";
@@ -38,6 +40,10 @@ const router = createBrowserRouter([
       {
         path: "profile",
         element: <ProfilePage />,
+      },
+      {
+        path: "favorites",
+        element: <FavoritesPage />,
       },
       {
         path: "*",
