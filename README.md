@@ -154,28 +154,26 @@ The application has been manually tested for:
 
 ## Screenshots
 
+
+## Screenshots
+
 ### Doctors Page
-![Doctors Page]
-(medical-booking-app\screenshots\DoctorsPage.png)
+![Doctors Page](./screenshots/DoctorsPage.png)
 
 ### Doctor Details
-![Doctor Details](medical-booking-app\screenshots\DoctorDetail.png)
+![Doctor Details](./screenshots/DoctorDetail.png)
 
 ### Book Appointment
-![Booking Page]
-(medical-booking-app\screenshots\bookingPage.png)
+![Booking Page](./screenshots/bookingPage.png)
 
 ### My Appointments
-![Appointments Page](medical-booking-app\screenshots\AppointmentsPage.png)
+![Appointments Page](./screenshots/AppointmentsPage.png)
 
 ### Profile
-![Profile Page]
-(medical-booking-app\screenshots\Profile.png)
-
+![Profile Page](./screenshots/Profile.png)
 
 ### Dark Mode
-![Dark Mode]
-(medical-booking-app\screenshots\DarkMode.png)
+![Dark Mode](./screenshots/DarkMode.png)
 
 
 ## Author
